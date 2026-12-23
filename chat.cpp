@@ -9,7 +9,7 @@
 
 #pragma comment(lib, "WS2_32.Lib")
 
-// ===================== ÊÎÍÑÒÀÍÒÛ =====================
+// ===================== ÃŠÃÃÃ‘Ã’Ã€ÃÃ’Ã› =====================
 const int default_port = 49500;
 const int broadcast_interval_sec = 3;
 const int user_timeout_sec = 10;
@@ -20,14 +20,14 @@ const size_t max_tcp_line_size = 4096;
 const std::string signature = "ITTOP";
 const std::string protocol_version = "1";
 
-// ===================== ÃËÎÁÀËÜÍÛÅ =====================
+// ===================== ÃƒÃ‹ÃÃÃ€Ã‹ÃœÃÃ›Ã… =====================
 bool is_program_go = true;
 std::mutex cout_mutex;
 std::mutex identity_mutex;
 int app_port = default_port;
 std::string broadcast_ip = "10.1.255.255";
 
-// ===================== ÈÄÅÍÒÈ×ÍÎÑÒÜ =====================
+// ===================== ÃˆÃ„Ã…ÃÃ’ÃˆÃ—ÃÃÃ‘Ã’Ãœ =====================
 struct Identity {
     std::string id_;
     std::string nick_;
@@ -45,7 +45,7 @@ void set_identity(const std::string& id, const std::string& nick) {
     if (!nick.empty()) identity.nick_ = nick;
 }
 
-// ===================== ÂÛÂÎÄ =====================
+// ===================== Ã‚Ã›Ã‚ÃÃ„ =====================
 void print(const std::string& s) {
     std::lock_guard<std::mutex> lock(cout_mutex);
     std::cout << s;
@@ -61,7 +61,7 @@ void clear_screen() {
 }
 
 void pause_screen() {
-    print("Íàæìèòå Enter...");
+    print("ÃÃ Ã¦Ã¬Ã¨Ã²Ã¥ Enter...");
     std::string str;
     std::getline(std::cin, str);
 }
@@ -86,7 +86,7 @@ public:
     bool valid() const { return s_ != INVALID_SOCKET; }
 };
 
-// ===================== ÌÅÍÅÄÆÅĞ ÏÈĞÎÂ =====================
+// ===================== ÃŒÃ…ÃÃ…Ã„Ã†Ã…Ã ÃÃˆÃÃÃ‚ =====================
 struct User {
     std::string id_;
     std::string nickname_;
@@ -144,7 +144,7 @@ public:
     }
 };
 
-// ===================== ÓÒÈËÈÒÛ =====================
+// ===================== Ã“Ã’ÃˆÃ‹ÃˆÃ’Ã› =====================
 bool valid_field(const std::string& s) {
     return !s.empty() && s.find_first_of("|\r\n") == std::string::npos;
 }
@@ -276,11 +276,11 @@ public:
 
             if (type == "HELLO") {
                 if (peers_.update(id, nick, ip))
-                    safe_print("[UDP] Íîâûé: " + id + " (" + nick + ") " + ip);
+                    safe_print("[UDP] ÃÃ®Ã¢Ã»Ã©: " + id + " (" + nick + ") " + ip);
             }
             else if (type == "BYE") {
                 if (peers_.remove(id))
-                    safe_print("[UDP] Ïîëüçîâàòåëü âûøåë: " + id + " (" + nick + ") " + ip);
+                    safe_print("[UDP] ÃÃ®Ã«Ã¼Ã§Ã®Ã¢Ã Ã²Ã¥Ã«Ã¼ Ã¢Ã»Ã¸Ã¥Ã«: " + id + " (" + nick + ") " + ip);
             }
         }
     }
@@ -288,7 +288,7 @@ public:
     void send_bye() { send_broadcast("BYE"); }
 };
 
-// ===================== TCP ÑÅĞÂÅĞ =====================
+// ===================== TCP Ã‘Ã…ÃÃ‚Ã…Ã =====================
 class TcpServer {
     Socket listen_;
 public:
@@ -329,7 +329,7 @@ public:
     }
 };
 
-// ===================== TCP ÊËÈÅÍÒ =====================
+// ===================== TCP ÃŠÃ‹ÃˆÃ…ÃÃ’ =====================
 class TcpClient {
 public:
     bool send_message(const std::string& ip, int port, const std::string& text) {
@@ -349,12 +349,12 @@ public:
         if (!read_line(s.get(), line)) return false;
         if (!parse_packet(line, type, id, nick, payload) || type != "ACK") return false;
 
-        safe_print("[TCP] ACK îò " + nick + " (" + id + ")");
+        safe_print("[TCP] ACK Ã®Ã² " + nick + " (" + id + ")");
         return true;
     }
 };
 
-// ===================== ÏÎÒÎÊ ×ÈÑÒÊÈ =====================
+// ===================== ÃÃÃ’ÃÃŠ Ã—ÃˆÃ‘Ã’ÃŠÃˆ =====================
 void cleaner_thread(PeerManager& peers) {
     while (is_program_go) {
         std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -370,11 +370,11 @@ int main(int argc, char** argv) {
     if (argc >= 4) set_identity("", argv[3]);
     if (argc >= 5) {
         try { app_port = std::stoi(argv[4]); }
-        catch (const std::exception&) { print("Íåêîğğåêòíûé ïîğò\n"); return 1; }
+        catch (const std::exception&) { print("ÃÃ¥ÃªÃ®Ã°Ã°Ã¥ÃªÃ²Ã­Ã»Ã© Ã¯Ã®Ã°Ã²\n"); return 1; }
     }
 
-    if (!valid_field(identity.id_)) { print("Íåêîğğåêòíûé ID\n"); return 1; }
-    if (!valid_field(identity.nick_)) { print("Íåêîğğåêòíûé nickname\n"); return 1; }
+    if (!valid_field(identity.id_)) { print("ÃÃ¥ÃªÃ®Ã°Ã°Ã¥ÃªÃ²Ã­Ã»Ã© ID\n"); return 1; }
+    if (!valid_field(identity.nick_)) { print("ÃÃ¥ÃªÃ®Ã°Ã°Ã¥ÃªÃ²Ã­Ã»Ã© nickname\n"); return 1; }
 
     try {
         WsaGuard wsa;
@@ -392,13 +392,13 @@ int main(int argc, char** argv) {
         while (is_program_go) {
             clear_screen();
             Identity me = get_identity();
-            std::string screen = "=== Chat ===\nID: " + me.id_ + "  Nick: " + me.nick_ + "  Broadcast: " + broadcast_ip + "  Ïîğò: " + std::to_string(app_port) + "\n";
+            std::string screen = "=== Chat ===\nID: " + me.id_ + "  Nick: " + me.nick_ + "  Broadcast: " + broadcast_ip + "  ÃÃ®Ã°Ã²: " + std::to_string(app_port) + "\n";
 
-            screen += "1. Ñïèñîê îíëàéí\n"
-                "2. Îòïğàâèòü ñîîáùåíèå (TCP)\n"
-                "3. Èçìåíèòü ID\n"
-                "4. Èçìåíèòü nickname\n"
-                "0. Âûõîä\n"
+            screen += "1. Ã‘Ã¯Ã¨Ã±Ã®Ãª Ã®Ã­Ã«Ã Ã©Ã­\n"
+                "2. ÃÃ²Ã¯Ã°Ã Ã¢Ã¨Ã²Ã¼ Ã±Ã®Ã®Ã¡Ã¹Ã¥Ã­Ã¨Ã¥ (TCP)\n"
+                "3. ÃˆÃ§Ã¬Ã¥Ã­Ã¨Ã²Ã¼ ID\n"
+                "4. ÃˆÃ§Ã¬Ã¥Ã­Ã¨Ã²Ã¼ nickname\n"
+                "0. Ã‚Ã»ÃµÃ®Ã¤\n"
                 ">_: ";
             print(screen);
 
@@ -411,9 +411,9 @@ int main(int argc, char** argv) {
             switch (menu) {
             case 1: {
                 std::vector<User> list = peers.snapshot();
-                std::string out = "--- Ïîëüçîâàòåëè (" + std::to_string(list.size()) + ") ---\n";
+                std::string out = "--- ÃÃ®Ã«Ã¼Ã§Ã®Ã¢Ã Ã²Ã¥Ã«Ã¨ (" + std::to_string(list.size()) + ") ---\n";
                 for (const auto& u : list) {
-                    out += "  " + u.id_ + " | " + u.nickname_ + " | " + u.ip_ + ":" + std::to_string(app_port) + " | " + std::to_string(time(nullptr) - u.last_seen_) + "ñ\n";
+                    out += "  " + u.id_ + " | " + u.nickname_ + " | " + u.ip_ + ":" + std::to_string(app_port) + " | " + std::to_string(time(nullptr) - u.last_seen_) + "Ã±\n";
                 }
                 print(out);
                 pause_screen();
@@ -421,36 +421,36 @@ int main(int argc, char** argv) {
             }
             case 2: {
                 std::string target_id, text;
-                print("ID ïîëó÷àòåëÿ: ");
+                print("ID Ã¯Ã®Ã«Ã³Ã·Ã Ã²Ã¥Ã«Ã¿: ");
                 std::getline(std::cin, target_id);
-                print("Òåêñò: ");
+                print("Ã’Ã¥ÃªÃ±Ã²: ");
                 std::getline(std::cin, text);
 
                 User target;
                 if (!peers.find(target_id, target))
-                    print("Íå íàéäåí\n");
+                    print("ÃÃ¥ Ã­Ã Ã©Ã¤Ã¥Ã­\n");
                 else if (tcp_client.send_message(target.ip_, app_port, text))
-                    print("Äîñòàâëåíî\n");
+                    print("Ã„Ã®Ã±Ã²Ã Ã¢Ã«Ã¥Ã­Ã®\n");
                 else
-                    print("Îøèáêà: äîñòàâêà íå ïîäòâåğæäåíà\n");
+                    print("ÃÃ¸Ã¨Ã¡ÃªÃ : Ã¤Ã®Ã±Ã²Ã Ã¢ÃªÃ  Ã­Ã¥ Ã¯Ã®Ã¤Ã²Ã¢Ã¥Ã°Ã¦Ã¤Ã¥Ã­Ã \n");
                 pause_screen();
                 break;
             }
             case 3: {
                 std::string new_id;
-                print("Íîâûé ID: ");
+                print("ÃÃ®Ã¢Ã»Ã© ID: ");
                 std::getline(std::cin, new_id);
                 if (valid_field(new_id)) set_identity(new_id, "");
-                else print("Íåêîğğåêòíûé ID\n");
+                else print("ÃÃ¥ÃªÃ®Ã°Ã°Ã¥ÃªÃ²Ã­Ã»Ã© ID\n");
                 pause_screen();
                 break;
             }
             case 4: {
                 std::string new_nick;
-                print("Íîâûé nickname: ");
+                print("ÃÃ®Ã¢Ã»Ã© nickname: ");
                 std::getline(std::cin, new_nick);
                 if (valid_field(new_nick)) set_identity("", new_nick);
-                else print("Íåêîğğåêòíûé nickname\n");
+                else print("ÃÃ¥ÃªÃ®Ã°Ã°Ã¥ÃªÃ²Ã­Ã»Ã© nickname\n");
                 pause_screen();
                 break;
             }
@@ -459,7 +459,7 @@ int main(int argc, char** argv) {
                 is_program_go = false;
                 break;
             default:
-                print("Íåâåğíûé ïóíêò ìåíş\n");
+                print("ÃÃ¥Ã¢Ã¥Ã°Ã­Ã»Ã© Ã¯Ã³Ã­ÃªÃ² Ã¬Ã¥Ã­Ã¾\n");
                 pause_screen();
                 break;
             }
@@ -471,7 +471,7 @@ int main(int argc, char** argv) {
         th_cleaner.join();
     }
     catch (const std::exception& e) {
-        print(std::string("ÎØÈÁÊÀ: ") + e.what() + "\n");
+        print(std::string("ÃÃ˜ÃˆÃÃŠÃ€: ") + e.what() + "\n");
         return 1;
     }
     return 0;
